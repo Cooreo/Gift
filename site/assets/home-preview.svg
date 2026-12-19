@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 780" role="img" aria-label="Gift cycle home preview">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#1a1f6b"/><stop offset="1" stop-color="#0b0e3a"/></linearGradient>
+    <linearGradient id="dune" x2="0" y2="1"><stop stop-color="#454a8b"/><stop offset="1" stop-color="#222752"/></linearGradient>
+  </defs>
+  <rect width="390" height="780" rx="30" fill="url(#night)"/>
+  <g fill="#fff" opacity=".62"><circle cx="43" cy="92" r="2"/><circle cx="310" cy="75" r="1.5"/><circle cx="352" cy="158" r="2"/><circle cx="72" cy="245" r="1.5"/><circle cx="278" cy="230" r="1.2"/></g>
+  <circle cx="316" cy="220" r="49" fill="#fff2d9" opacity=".9"/>
+  <text x="28" y="54" fill="#fff" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Gift</text>
+  <text x="29" y="76" fill="#b9bce2" font-family="system-ui,sans-serif" font-size="11">A little more in tune with you.</text>
+  <circle cx="195" cy="332" r="117" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+  <g fill="#f19bb9">
+    <circle cx="195" cy="215" r="4"/><circle cx="220" cy="218" r="4"/><circle cx="244" cy="225" r="4"/><circle cx="265" cy="239" r="4"/>
+    <circle cx="284" cy="258" r="4"/><circle cx="298" cy="280" r="4"/><circle cx="307" cy="304" r="4"/><circle cx="311" cy="332" r="7"/>
+  </g>
+  <g fill="#9fe1d5"><circle cx="305" cy="359" r="4"/><circle cx="296" cy="384" r="4"/><circle cx="281" cy="406" r="4"/><circle cx="261" cy="424" r="4"/></g>
+  <g fill="#c6b6ff"><circle cx="237" cy="438" r="4"/><circle cx="211" cy="447" r="4"/><circle cx="184" cy="449" r="4"/><circle cx="158" cy="443" r="4"/><circle cx="134" cy="431" r="4"/></g>
+  <g fill="#8fa6f7"><circle cx="113" cy="414" r="4"/><circle cx="96" cy="394" r="4"/><circle cx="85" cy="369" r="4"/><circle cx="79" cy="342" r="4"/><circle cx="80" cy="315" r="4"/><circle cx="87" cy="289" r="4"/><circle cx="102" cy="265" r="4"/><circle cx="122" cy="245" r="4"/><circle cx="145" cy="230" r="4"/><circle cx="169" cy="220" r="4"/></g>
+  <text x="195" y="320" text-anchor="middle" fill="#fbfaff" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Day 14</text>
+  <text x="195" y="345" text-anchor="middle" fill="#c6b6ff" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Fertile window</text>
+  <rect x="24" y="483" width="342" height="93" rx="25" fill="#3a4184" fill-opacity=".67" stroke="#fff" stroke-opacity=".12"/>
+  <text x="46" y="520" fill="#fff" font-family="system-ui,sans-serif" font-size="17" font-weight="650">Period in 12 days</text>
+  <text x="46" y="546" fill="#b9bce2" font-family="system-ui,sans-serif" font-size="12">Medium confidence · expected May 3</text>
+  <rect x="24" y="592" width="342" height="93" rx="25" fill="#3a4184" fill-opacity=".62" stroke="#fff" stroke-opacity=".12"/>
+  <text x="46" y="628" fill="#c5bcff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">A NOTE FOR TODAY</text>
+  <text x="46" y="653" fill="#fbfaff" font-family="system-ui,sans-serif" font-size="13">Energy may begin to return.</text>
+  <path d="M0 711C78 676 116 746 198 711s122-7 192-49v118H0Z" fill="url(#dune)"/>
+</svg>

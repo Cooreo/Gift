@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101440">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="description" content="Gift is a private, local-first period tracker and cycle predictor for Android. Your data stays on your phone. No account needed.">
+  <title>Gift — your cycle, your way</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #0b0e3a;
+      --indigo: #1a1f6b;
+      --glass: rgba(67, 73, 143, .42);
+      --white: #fbfaff;
+      --muted: #c5c7e5;
+      --lavender: #c5bcff;
+      --rose: #f19bb9;
+      --mint: #9fe1d5;
+      --gold: #ffd17a;
+      --line: rgba(255,255,255,.15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--white);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1px 1px at 11% 9%, rgba(255,255,255,.8) 50%, transparent 65%),
+        radial-gradient(1.5px 1.5px at 78% 16%, rgba(255,255,255,.55) 50%, transparent 65%),
+        radial-gradient(1px 1px at 46% 31%, rgba(255,255,255,.5) 50%, transparent 65%),
+        radial-gradient(1px 1px at 92% 47%, rgba(255,255,255,.7) 50%, transparent 65%),
+        linear-gradient(160deg, #1a1f6b 0%, #121747 44%, #0b0e3a 100%);
+      background-attachment: fixed;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .brand { display: flex; gap: 11px; align-items: center; font-size: 1.15rem; font-weight: 750; letter-spacing: .02em; }
+    .moonmark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #27295e; background: #fff4df; box-shadow: 0 0 32px rgba(255,244,223,.22); }
+    .nav { display: flex; gap: 20px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--white); }
+    .hero { display: grid; grid-template-columns: 1fr; align-items: center; gap: 42px; padding: 42px 0 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; color: var(--lavender); border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.06); font-size: .8rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 20px 0 14px; max-width: 680px; font-size: clamp(2.7rem, 9vw, 5.4rem); letter-spacing: -.055em; line-height: .98; }
+    h1 span { color: var(--lavender); }
+    .lead { max-width: 570px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid transparent; border-radius: 99px; color: #15163f; background: #fbfaff; text-decoration: none; font-weight: 750; box-shadow: 0 9px 30px rgba(8,10,43,.2); transition: transform .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(8,10,43,.32); }
+    .button.secondary { color: var(--white); background: rgba(255,255,255,.08); border-color: var(--line); box-shadow: none; }
+    .meta { margin-top: 13px; color: var(--muted); font-size: .85rem; }
+    .meta strong { color: var(--white); }
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .moon { position: absolute; top: 2%; right: 12%; width: 105px; aspect-ratio: 1; border-radius: 50%; background: #fff3dc; box-shadow: 0 0 60px rgba(255,243,220,.23); }
+    .dune { position: absolute; right: -5vw; bottom: 0; left: -5vw; height: 44%; border-radius: 55% 45% 0 0 / 35% 35% 0 0; background: linear-gradient(175deg, rgba(92,99,167,.75), rgba(37,43,91,.95)); transform: rotate(-4deg); }
+    .phone { position: relative; z-index: 1; width: 225px; padding: 11px; border: 1px solid rgba(255,255,255,.38); border-radius: 37px; background: #11153e; box-shadow: 0 30px 85px rgba(0,0,0,.38); transform: rotate(4deg); }
+    .phone img { display: block; width: 100%; border-radius: 27px; }
+    .trust-row { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 8px 0 58px; }
+    .trust-card { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--glass); backdrop-filter: blur(10px); }
+    .trust-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 14px; color: var(--lavender); background: rgba(255,255,255,.12); font-size: 1.15rem; }
+    .trust-card strong { display: block; margin-bottom: 3px; }
+    .trust-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    section { padding: 48px 0; }
+    .section-head { max-width: 650px; margin-bottom: 25px; }
+    .section-head h2 { margin: 0 0 9px; font-size: clamp(1.8rem, 5vw, 2.7rem); letter-spacing: -.035em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .shots { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .shot-card { padding: 15px; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,.075); }
+    .shot-card img { display: block; width: min(100%, 310px); margin: 0 auto; border-radius: 20px; box-shadow: 0 18px 45px rgba(0,0,0,.28); }
+    .shot-card h3 { margin: 17px 4px 4px; font-size: 1.1rem; }
+    .shot-card p { margin: 0 4px 4px; color: var(--muted); font-size: .92rem; }
+    .install { display: grid; grid-template-columns: 1fr; gap: 30px; padding: 24px; border: 1px solid var(--line); border-radius: 30px; background: rgba(255,255,255,.075); }
+    .steps { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: var(--muted); counter-increment: step; }
+    .steps li::before { content: counter(step); width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #16183f; background: var(--lavender); font-weight: 800; }
+    .steps strong { color: var(--white); }
+    .notice { margin-top: 15px; padding: 14px 16px; border-radius: 16px; color: #ffe7bd; background: rgba(255,209,122,.11); font-size: .9rem; }
+    .privacy { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; padding: 26px; border: 1px solid var(--line); border-radius: 30px; background: linear-gradient(135deg, rgba(197,188,255,.15), rgba(255,255,255,.045)); }
+    .privacy h2 { margin: 0 0 8px; font-size: 1.7rem; }
+    .privacy p { margin: 0; max-width: 720px; color: var(--muted); }
+    .privacy-badge { width: fit-content; padding: 11px 15px; border: 1px solid rgba(159,225,213,.36); border-radius: 99px; color: var(--mint); background: rgba(159,225,213,.08); font-weight: 700; }
+    footer { margin-top: 52px; padding: 27px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer .foot { display: flex; flex-direction: column; gap: 8px; }
+    footer a { color: var(--lavender); }
+    @media (min-width: 700px) {
+      .wrap { width: min(1120px, calc(100% - 64px)); }
+      .hero { grid-template-columns: 1.1fr .9fr; padding: 62px 0 82px; }
+      .hero-art { min-height: 480px; }
+      .phone { width: 258px; }
+      .trust-row { grid-template-columns: repeat(3, 1fr); }
+      .shots { grid-template-columns: repeat(3, 1fr); }
+      .install { grid-template-columns: 1fr .7fr; padding: 34px; }
+      .privacy { grid-template-columns: 1fr auto; padding: 34px; }
+      footer .foot { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="./" aria-label="Gift home"><span class="moonmark" aria-hidden="true">☾</span><span>Gift</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span aria-hidden="true">✦</span> Private cycle tracking for Android</div>
+        <h1>Your cycle,<br><span>your way.</span></h1>
+        <p class="lead">A calm place to track periods, daily patterns, and cycle predictions — designed to work on your phone, without an account.</p>
+        <div class="actions">
+          <a class="button" id="download-button" href="release/Gift.apk" download="Gift.apk">
+            <span aria-hidden="true">↓</span> Download APK
+          </a>
+          <a class="button secondary" href="#screenshots">See the app</a>
+        </div>
+        <p class="meta">Latest build <strong id="version">1.0.0</strong> · Android 8.0 and newer</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div><div class="dune"></div>
+        <div class="phone"><img src="assets/home-preview.svg" alt=""></div>
+      </div>
+    </div>
+
+    <div class="trust-row" aria-label="Gift values">
+      <article class="trust-card"><div class="trust-icon" aria-hidden="true">⌂</div><div><strong>Only on your phone</strong><p>No account, ads, or analytics. Your logs stay local.</p></div></article>
+      <article class="trust-card"><div class="trust-icon" aria-hidden="true">✧</div><div><strong>Gentle, honest estimates</strong><p>See the prediction range and confidence, not false certainty.</p></div></article>
+      <article class="trust-card"><div class="trust-icon" aria-hidden="true">◷</div><div><strong>Yours to export</strong><p>Bring history from a Flo ZIP, or export your Gift data any time.</p></div></article>
+    </div>
+
+    <section id="screenshots">
+      <div class="section-head">
+        <div class="eyebrow">A softer view of your cycle</div>
+        <h2>Made for the everyday details.</h2>
+        <p>Cycle overview, calendar, daily notes, and insights in one quiet night-sky space.</p>
+      </div>
+      <div class="shots">
+        <article class="shot-card">
+          <img src="assets/home-preview.svg" alt="Gift home screen showing a cycle dot ring and period countdown">
+          <h3>A clear daily overview</h3><p>See cycle day, phase, next expected period, and upcoming events.</p>
+        </article>
+        <article class="shot-card">
+          <img src="assets/calendar-preview.svg" alt="Gift calendar with period, fertile-window, and predicted-period markings">
+          <h3>Your calendar at a glance</h3><p>Review period days and estimated fertile and PMS windows.</p>
+        </article>
+        <article class="shot-card">
+          <img src="assets/insights-preview.svg" alt="Gift insights screen with a cycle history chart and confidence summary">
+          <h3>Patterns, without pressure</h3><p>Explore cycle history, variation, and the notes you choose to log.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="install">
+        <div>
+          <div class="eyebrow">Install in a minute</div>
+          <h2>Get Gift on Android</h2>
+          <p class="lead">Download the signed APK directly from this website. Android may ask you to allow installation from the browser or file manager you used to download it.</p>
+          <div class="actions"><a class="button" id="install-download-button" href="release/Gift.apk" download="Gift.apk">Download APK</a></div>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><span><strong>Download</strong> the latest APK to your Android phone.</span></li>
+            <li><span><strong>Open</strong> the downloaded file from your notifications or Downloads folder.</span></li>
+            <li><span>If prompted, enable <strong>Allow from this source</strong> for your browser or file manager in Android settings.</span></li>
+            <li><span>Return to the installer and tap <strong>Install</strong>. Future site builds signed with the same key can update this app.</span></li>
+          </ol>
+          <div class="notice">Only install APKs you trust. Android may show its standard warning for apps installed outside Google Play.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="privacy">
+        <div><h2>Your health data stays yours.</h2><p>Periods, symptoms, and notes are stored locally in Gift on this device. Gift has no accounts, analytics, or advertising. The optional “Check for updates” action fetches public update metadata from this site; it does not upload cycle data.</p></div>
+        <div class="privacy-badge">All data stays on your phone</div>
+      </div>
+      <p class="meta">Gift is for personal tracking only. It is not medical advice and is not a contraceptive. Cycle predictions are estimates and can be wrong.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><span>© <span id="year"></span> Gift · Private period tracking</span><span><a href="https://github.com/Cooreo/Gift" rel="noopener">Source code</a> · <span id="changelog">Open-source Android app</span></span></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const sitePath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+    const siteBase = new URL(sitePath, location.origin);
+    const apkTarget = new URL('release/Gift.apk', siteBase);
+    fetch(new URL('latest.json', siteBase), { cache: 'no-store' }).then(response => {
+      if (!response.ok) throw new Error('metadata unavailable');
+      return response.json();
+    }).then(data => {
+      if (data.version) document.getElementById('version').textContent = data.version;
+      if (data.apk) {
+        const candidate = new URL(data.apk, siteBase);
+        if (candidate.origin === siteBase.origin && candidate.pathname === apkTarget.pathname && !candidate.search && !candidate.hash) {
+          document.getElementById('download-button').href = candidate.href;
+          document.getElementById('install-download-button').href = candidate.href;
+        }
+      }
+      if (data.changelog) document.getElementById('changelog').textContent = data.changelog;
+    }).catch(() => {});
+  </script>
+</body>
+</html>

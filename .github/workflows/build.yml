@@ -1,0 +1,111 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test-and-stage:
+    name: Test and stage APK for the website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Run unit tests before packaging
+        run: gradle --no-daemon --stacktrace testDebugUnitTest
+
+      - name: Restore private signing key
+        if: github.ref == 'refs/heads/main'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::Configure ANDROID_KEYSTORE_BASE64 and signing secrets before building the site APK."
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/gift-release.p12"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          chmod 600 "$keystore"
+          echo "ANDROID_KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
+
+      - name: Build and stage signed APK in site/release
+        if: github.ref == 'refs/heads/main'
+        env:
+          APP_VERSION: 1.0.${{ github.run_number }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace :app:stageWebsiteApk
+
+      - name: Build debug APK for non-main branches
+        if: github.ref != 'refs/heads/main'
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Upload debug APK for non-main branches
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gift-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Update website build metadata
+        if: github.ref == 'refs/heads/main'
+        env:
+          APP_VERSION: 1.0.${{ github.run_number }}
+          VERSION_CODE: ${{ github.run_number }}
+          CHANGELOG: ${{ github.event.head_commit.message || 'Gift site build' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          metadata = {
+              "version": os.environ["APP_VERSION"],
+              "versionCode": int(os.environ["VERSION_CODE"]),
+              "apk": "release/Gift.apk",
+              "changelog": os.environ.get("CHANGELOG", "Gift site build").splitlines()[0][:500],
+          }
+          with open("site/latest.json", "w", encoding="utf-8") as output:
+              json.dump(metadata, output, ensure_ascii=False, indent=2)
+              output.write("\n")
+          PY
+
+      - name: Upload website files for Pages deployment
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gift-site
+          path: site/
+          if-no-files-found: error
+          retention-days: 7

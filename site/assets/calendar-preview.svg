@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 780" role="img" aria-label="Gift calendar preview">
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#1a1f6b"/><stop offset="1" stop-color="#0b0e3a"/></linearGradient></defs>
+  <rect width="390" height="780" rx="30" fill="url(#bg)"/>
+  <text x="27" y="52" fill="#fff" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Gift</text>
+  <text x="29" y="75" fill="#b9bce2" font-family="system-ui,sans-serif" font-size="11">A little more in tune with you.</text>
+  <text x="195" y="139" text-anchor="middle" fill="#fbfaff" font-family="system-ui,sans-serif" font-size="25" font-weight="700">May 2026</text>
+  <text x="195" y="166" text-anchor="middle" fill="#c5bcff" font-family="system-ui,sans-serif" font-size="12">TODAY</text>
+  <g fill="#b9bce2" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+    <text x="43" y="212">M</text><text x="94" y="212">T</text><text x="145" y="212">W</text><text x="196" y="212">T</text><text x="247" y="212">F</text><text x="298" y="212">S</text><text x="349" y="212">S</text>
+  </g>
+  <g fill="#fff" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
+    <text x="94" y="260">1</text><text x="145" y="260">2</text><text x="196" y="260">3</text><text x="247" y="260">4</text><text x="298" y="260">5</text><text x="349" y="260">6</text>
+    <text x="43" y="315">7</text><text x="94" y="315">8</text><text x="145" y="315">9</text><text x="196" y="315">10</text><text x="247" y="315">11</text><text x="298" y="315">12</text><text x="349" y="315">13</text>
+    <text x="43" y="370">14</text><text x="94" y="370">15</text><text x="145" y="370">16</text><text x="196" y="370">17</text><text x="247" y="370">18</text><text x="298" y="370">19</text><text x="349" y="370">20</text>
+    <text x="43" y="425">21</text><text x="94" y="425">22</text><text x="145" y="425">23</text><text x="196" y="425">24</text><text x="247" y="425">25</text><text x="298" y="425">26</text><text x="349" y="425">27</text>
+    <text x="43" y="480">28</text><text x="94" y="480">29</text><text x="145" y="480">30</text><text x="196" y="480">31</text>
+  </g>
+  <g fill="#f19bb9"><circle cx="42" cy="246" r="18"/><circle cx="42" cy="301" r="18"/><circle cx="42" cy="356" r="18"/><circle cx="42" cy="411" r="18"/></g>
+  <g fill="#fff" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="middle"><text x="43" y="251">1</text><text x="43" y="306">7</text><text x="43" y="361">14</text><text x="43" y="416">21</text></g>
+  <g fill="#c6b6ff" opacity=".55"><circle cx="247" cy="454" r="18"/><circle cx="298" cy="454" r="18"/><circle cx="349" cy="454" r="18"/></g>
+  <g fill="#c6b6ff"><circle cx="195" cy="389" r="3"/><circle cx="247" cy="389" r="3"/><circle cx="298" cy="389" r="3"/></g>
+  <rect x="24" y="537" width="342" height="132" rx="25" fill="#fbfaff"/>
+  <text x="48" y="578" fill="#16183f" font-family="system-ui,sans-serif" font-size="18" font-weight="700">May 14, 2026</text>
+  <text x="48" y="605" fill="#72769f" font-family="system-ui,sans-serif" font-size="13">Fertile window</text>
+  <text x="48" y="640" fill="#16183f" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Edit day  ·  Mark period day</text>
+  <rect x="34" y="713" width="322" height="43" rx="22" fill="#0b0e3a"/>
+  <text x="195" y="740" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="12">Home       Calendar       Daily log       Insights</text>
+</svg>

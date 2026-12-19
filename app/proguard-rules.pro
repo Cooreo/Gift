@@ -1,0 +1,12 @@
+# Keep the unknown-schema Flo parser and Gson-serialized export model fields stable in release builds.
+-keepattributes Signature
+-keep class com.cooreo.gift.cycle.** { *; }
+-keep class com.cooreo.gift.data.ExportSnapshot { *; }
+-keep class com.cooreo.gift.data.PeriodEntity { *; }
+-keep class com.cooreo.gift.data.DayLogEntity { *; }
+-keep class com.cooreo.gift.data.CustomSymptomEntity { *; }
+-keep class com.cooreo.gift.data.ImportRecordEntity { *; }
+-keep class com.cooreo.gift.data.RawImportEntity { *; }
+-keep class com.cooreo.gift.notifications.ReminderWorker { *; }
+-keep class com.google.gson.** { *; }
+-dontwarn javax.annotation.**
