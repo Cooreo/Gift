@@ -12,7 +12,7 @@
     <string name="done">Done</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
-    <string name="continue">Continue</string>
+    <string name="continue_button">Continue</string>
     <string name="next">Next</string>
     <string name="skip">Skip</string>
     <string name="skip_setup">Skip setup</string>

@@ -91,7 +91,7 @@ fun OnboardingFlow(
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.disclaimer_short), color = GiftColors.muted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(28.dp))
-                    PrimaryPill(stringResource(R.string.continue), Modifier.fillMaxWidth()) { step = OnboardingStep.CHOOSE }
+                    PrimaryPill(stringResource(R.string.continue_button), Modifier.fillMaxWidth()) { step = OnboardingStep.CHOOSE }
                     TextButton(onClick = { viewModel.completeOnboarding(goal, luteal, notifications) }) {
                         Text(stringResource(R.string.skip_setup), color = GiftColors.muted)
                     }
@@ -187,7 +187,7 @@ fun OnboardingFlow(
                         }
                     }
                     Spacer(Modifier.height(18.dp))
-                    PrimaryPill(stringResource(R.string.continue), Modifier.fillMaxWidth()) {
+                    PrimaryPill(stringResource(R.string.continue_button), Modifier.fillMaxWidth()) {
                         viewModel.saveManualPeriods(manualPeriods.toList())
                         step = OnboardingStep.PREFERENCES
                     }
@@ -217,7 +217,7 @@ fun OnboardingFlow(
                         Text(stringResource(R.string.goal_note), color = GiftColors.muted, style = MaterialTheme.typography.bodySmall)
                     }
                     Spacer(Modifier.height(18.dp))
-                    PrimaryPill(stringResource(R.string.continue), Modifier.fillMaxWidth()) {
+                    PrimaryPill(stringResource(R.string.continue_button), Modifier.fillMaxWidth()) {
                         viewModel.completeOnboarding(goal, luteal, notifications)
                     }
                 }
