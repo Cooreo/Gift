@@ -1,5 +1,6 @@
 package com.cooreo.gift.ui
 
+import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -183,6 +185,7 @@ private fun PatternCard(phase: CyclePhase, logs: List<com.cooreo.gift.data.DayLo
         (if (moods) log.moods else log.symptoms).split('\u001f').filter(String::isNotBlank)
     }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(3)
     if (counts.isEmpty()) return
+    val context = LocalContext.current
     GlassCard {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             PhaseColorDot(phase, Modifier.size(10.dp))
@@ -190,7 +193,7 @@ private fun PatternCard(phase: CyclePhase, logs: List<com.cooreo.gift.data.DayLo
             Text(phaseLabel(phase), color = GiftColors.white, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(6.dp))
-        Text(counts.joinToString(" · ") { "${symptomLabel(it.key)} (${it.value})" }, color = GiftColors.muted, style = MaterialTheme.typography.bodySmall)
+        Text(counts.joinToString(" · ") { "${symptomLabel(it.key, context)} (${it.value})" }, color = GiftColors.muted, style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -203,8 +206,7 @@ private fun confidenceText(confidence: PredictionConfidence): String = stringRes
     },
 )
 
-@Composable
-private fun symptomLabel(value: String): String {
+private fun symptomLabel(value: String, context: Context): String {
     val resource = when (value.lowercase()) {
         "cramps" -> R.string.symptom_cramps
         "headache" -> R.string.symptom_headache
@@ -230,7 +232,7 @@ private fun symptomLabel(value: String): String {
         "low" -> R.string.mood_low
         else -> return value.replace('_', ' ').replaceFirstChar { it.uppercase() }
     }
-    return stringResource(resource)
+    return context.getString(resource)
 }
 
 @Composable

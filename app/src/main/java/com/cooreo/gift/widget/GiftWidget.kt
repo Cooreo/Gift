@@ -20,10 +20,9 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.dp
-import androidx.glance.unit.sp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.action.actionStartActivity
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxWidth
 import com.cooreo.gift.MainActivity
 import com.cooreo.gift.R

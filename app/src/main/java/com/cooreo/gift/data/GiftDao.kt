@@ -42,6 +42,9 @@ interface GiftDao {
     @Query("SELECT * FROM day_logs WHERE date = :date LIMIT 1")
     suspend fun getLog(date: String): DayLogEntity?
 
+    @Query("DELETE FROM day_logs WHERE date = :date")
+    suspend fun deleteLog(date: String)
+
     @Upsert
     suspend fun upsertLog(log: DayLogEntity)
 

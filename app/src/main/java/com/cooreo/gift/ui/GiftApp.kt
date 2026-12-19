@@ -81,6 +81,7 @@ import com.cooreo.gift.data.PeriodEntity
 import com.cooreo.gift.data.UpdateClient
 import com.cooreo.gift.data.UpdateResult
 import com.cooreo.gift.notifications.ReminderScheduler
+import androidx.glance.appwidget.updateAll
 import com.cooreo.gift.widget.GiftGlanceWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
