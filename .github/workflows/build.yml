@@ -42,7 +42,16 @@ jobs:
           gradle-version: 8.10.2
 
       - name: Run unit tests before packaging
-        run: gradle --no-daemon --stacktrace testDebugUnitTest
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon --stacktrace testDebugUnitTest 2>&1 | tee "$RUNNER_TEMP/gift-gradle-tests.log"
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            details="$(grep -E '(^e: |error:|What went wrong:|Execution failed|FAILURES!!!|There were failing tests|Could not resolve|Could not find|No matching variant|Caused by:)' "$RUNNER_TEMP/gift-gradle-tests.log" | tail -n 20 | tr '\r\n' ' ' | sed 's/%/%25/g; s/:/%3A/g; s/,/%2C/g')"
+            echo "::error title=Gradle test failure::${details:-See the Gradle test log for the task failure.}"
+            exit "$result"
+          fi
 
       - name: Restore private signing key
         if: github.ref == 'refs/heads/main'
