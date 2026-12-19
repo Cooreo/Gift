@@ -67,7 +67,7 @@ jobs:
           chmod 600 "$keystore"
           echo "ANDROID_KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
 
-      - name: Build and stage signed APK in site/release
+      - name: Build and stage signed APK in release/
         if: github.ref == 'refs/heads/main'
         env:
           APP_VERSION: 1.0.${{ github.run_number }}
@@ -81,14 +81,11 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
-      - name: Upload debug APK for non-main branches
+      - name: Move debug APK into release/
         if: github.ref != 'refs/heads/main'
-        uses: actions/upload-artifact@v7
-        with:
-          name: gift-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk release/Gift.apk
 
       - name: Update website build metadata
         if: github.ref == 'refs/heads/main'
@@ -110,11 +107,36 @@ jobs:
               output.write("\n")
           PY
 
+      - name: Assemble site bundle with release/Gift.apk
+        run: |
+          rm -rf pages-out
+          mkdir -p pages-out/release
+          cp -a site/. pages-out/
+          cp release/Gift.apk pages-out/release/Gift.apk
+
+      - name: Upload debug APK from release/ for non-main branches
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: gift-debug-apk
+          path: release/Gift.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload site preview bundle for non-main branches
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: gift-site-preview
+          path: pages-out/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload website files for Pages deployment
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: gift-site
-          path: site/
+          path: pages-out/
           if-no-files-found: error
           retention-days: 7

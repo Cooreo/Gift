@@ -96,7 +96,7 @@ tasks.matching { it.name == "assembleRelease" || it.name == "bundleRelease" }
 tasks.register<Copy>("stageWebsiteApk") {
     dependsOn("assembleRelease")
     from(layout.buildDirectory.file("outputs/apk/release/app-release.apk"))
-    into(rootProject.layout.projectDirectory.dir("site/release"))
+    into(rootProject.layout.projectDirectory.dir("release"))
     rename { "Gift.apk" }
 }
 

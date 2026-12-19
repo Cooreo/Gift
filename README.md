@@ -19,7 +19,7 @@ Gift is a private, local-first period tracker and cycle-prediction app for Andro
    ```
 
 3. Install the debug APK from `app/build/outputs/apk/debug/app-debug.apk`, or run the `app` configuration from Android Studio.
-4. `:app:stageWebsiteApk` builds a signed release APK and copies it to `site/release/Gift.apk`. Release signing requires a private PKCS#12 keystore supplied through `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Keep the keystore outside the repository.
+4. `:app:stageWebsiteApk` builds a signed release APK and copies it to the repository-root `release/Gift.apk` folder. Release signing requires a private PKCS#12 keystore supplied through `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Keep the keystore outside the repository.
 
 The JVM unit tests cover prediction rules, manual-period validation, date parsing, and synthetic Flo-like ZIP archives containing both nested JSON and CSV exports.
 
@@ -33,7 +33,7 @@ Use **Settings → Export my data** to create a ZIP containing JSON, CSV, import
 
 ## Build the APK and deploy the website
 
-The repository does **not** create GitHub Releases. On `main`, the Android workflow runs tests, builds a signed APK, stages it at `site/release/Gift.apk`, updates `site/latest.json`, and uploads the site as an Actions artifact. After a successful build on `main`, the Pages workflow deploys that site artifact, so the website's download buttons serve the APK directly from `/Gift/release/Gift.apk`. The build number supplies `versionCode`; the version name is `1.0.<run_number>`. The same private signing key must be retained for future in-place app updates. Non-main `arena/**` branches build and upload a debug APK for CI validation without deploying the website.
+The repository does **not** create GitHub Releases. On `main`, the Android workflow runs tests, builds a signed APK, stages it in the runner at repository-root `release/Gift.apk` (the APK is generated, not committed), updates `site/latest.json`, then bundles the site and APK together for Pages. After a successful build on `main`, the Pages workflow deploys that bundle, so the website's download buttons serve the APK at `/Gift/release/Gift.apk`. The build number supplies `versionCode`; the version name is `1.0.<run_number>`. The same private signing key must be retained for future in-place app updates. Non-main `arena/**` branches stage a debug APK at `release/Gift.apk` and upload a preview bundle as Actions artifacts, but do not deploy the live website.
 
 ### One-time GitHub repository settings
 
@@ -50,7 +50,7 @@ The repository does **not** create GitHub Releases. On `main`, the Android workf
 
 ## Install the APK
 
-Download the latest APK from the website. It is served directly from the deployed `site/release/Gift.apk` folder; the project does not create GitHub Releases. Open it on Android. If Android asks, enable **Allow from this source** for the browser or file manager used to open the download, then return to the installer. This permission can be turned off again after installation.
+Download the latest APK from the website. It is served directly from the deployed `release/Gift.apk` folder; the project does not create GitHub Releases. Open it on Android. If Android asks, enable **Allow from this source** for the browser or file manager used to open the download, then return to the installer. This permission can be turned off again after installation.
 
 ## Privacy and safety
 
